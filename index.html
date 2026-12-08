@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Adviento para mi gorda · Flores del amor</title>
+    <meta name="claude:search"
+        content="Calendario de Adviento romántico en morado suave y blanco, con nieve y luces navideñas. Cada día del 1 al 24 de diciembre se desata el lazo de un regalo y aparece una carta con una flor, un mensaje y un vale para una pareja a distancia.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap">
+    <style>
+        :root {
+            --bg: #f7f3fc;
+            --card: #fff;
+            --ink: #3f2f5b;
+            --soft: #7d6a9e;
+            --p1: #b9a3e3;
+            --p2: #e6dcf7;
+            --p3: #8b6fc7;
+            --line: #e2d7f3;
+            --rib: #b9a3e3;
+            --ov: rgba(40, 25, 70, .45);
+            --bg-photo: url("media/gorda.jpeg");
+            --photo-tint: rgba(139, 111, 199, .68);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1d1730;
+                --card: #2a2142;
+                --ink: #f1eafc;
+                --soft: #b7a6d8;
+                --p1: #8f77c9;
+                --p2: #3a2f5c;
+                --p3: #c9b6f2;
+                --line: #41365f;
+                --rib: #8f77c9;
+                --photo-tint: rgba(29, 23, 48, .76);
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #1d1730;
+            --card: #2a2142;
+            --ink: #f1eafc;
+            --soft: #b7a6d8;
+            --p1: #8f77c9;
+            --p2: #3a2f5c;
+            --p3: #c9b6f2;
+            --line: #41365f;
+            --rib: #8f77c9;
+            --photo-tint: rgba(29, 23, 48, .76);
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Quicksand, system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative
+        }
+
+        /* Fondo con foto + transparencia morada */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(180deg, var(--photo-tint), var(--photo-tint)),
+                var(--bg-photo);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(2px) saturate(1.05);
+            transform: scale(1.03)
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle at 15% 0%, var(--p2), transparent 45%),
+                radial-gradient(circle at 90% 20%, var(--p2), transparent 40%);
+            opacity: .65
+        }
+
+        .lights {
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            height: 34px;
+            border-bottom: 2px solid var(--p1);
+            border-radius: 0 0 50% 50%/0 0 22px 22px;
+            margin: 0 -10px
+        }
+
+        .lights i {
+            width: 11px;
+            height: 16px;
+            border-radius: 50% 50% 55% 55%;
+            margin-top: 14px;
+            background: var(--p1);
+            box-shadow: 0 0 12px 3px var(--p1);
+            animation: tw 2.4s ease-in-out infinite
+        }
+
+        .lights i:nth-child(3n) {
+            background: #fff;
+            box-shadow: 0 0 12px 3px #fff;
+            animation-delay: .6s
+        }
+
+        .lights i:nth-child(3n+1) {
+            background: var(--p3);
+            box-shadow: 0 0 12px 3px var(--p3);
+            animation-delay: 1.2s
+        }
+
+        @keyframes tw {
+            50% {
+                opacity: .35
+            }
+        }
+
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden
+        }
+
+        .snow span {
+            position: absolute;
+            top: -30px;
+            color: var(--p1);
+            opacity: .7;
+            animation: fall linear infinite
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .snow {
+                display: none
+            }
+
+            .lights i {
+                animation: none
+            }
+
+            body::before {
+                filter: none;
+                transform: none
+            }
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 2
+        }
+
+        header {
+            text-align: center;
+            padding: 26px 20px 14px
+        }
+
+        .tree {
+            font-size: 2.2rem
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2rem, 7vw, 3.6rem);
+            margin: 4px 0 0;
+            line-height: 1.1
+        }
+
+        h1 em {
+            color: var(--p3)
+        }
+
+        header p {
+            color: var(--soft);
+            margin: 10px auto 0;
+            max-width: 520px
+        }
+
+        .count {
+            display: inline-block;
+            margin-top: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-weight: 600;
+            color: var(--p3)
+        }
+
+        .tools {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
+            margin: 14px 0 0;
+            flex-wrap: wrap;
+            font-size: .9rem;
+            color: var(--soft)
+        }
+
+        .tools label {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            cursor: pointer
+        }
+
+        .bar {
+            height: 6px;
+            width: min(320px, 80%);
+            background: var(--p2);
+            border-radius: 9px;
+            margin: 14px auto 0;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--p1), var(--p3));
+            transition: width .5s
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 16px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 16px
+        }
+
+        .door {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1.05;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--card);
+            color: var(--ink);
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            box-shadow: 0 6px 18px rgba(139, 111, 199, .15);
+            transition: transform .2s
+        }
+
+        .door::before,
+        .door::after {
+            content: "";
+            position: absolute;
+            background: var(--rib);
+            opacity: .35
+        }
+
+        .door::before {
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            transform: translateX(-50%)
+        }
+
+        .door::after {
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 12px;
+            transform: translateY(-50%)
+        }
+
+        .door>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .door .n {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--p3);
+            line-height: 1;
+            background: var(--card);
+            border-radius: 50%;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--p1)
+        }
+
+        .door .s {
+            font-size: .72rem;
+            color: var(--soft);
+            background: var(--card);
+            padding: 0 8px;
+            border-radius: 9px
+        }
+
+        .door:hover:not(.locked) {
+            transform: translateY(-4px) rotate(-1deg)
+        }
+
+        .door.locked {
+            opacity: .55;
+            cursor: not-allowed
+        }
+
+        .door.done {
+            background: linear-gradient(160deg, var(--p2), var(--card))
+        }
+
+        .door.done::before,
+        .door.done::after {
+            display: none
+        }
+
+        .door.done .e {
+            font-size: 2.3rem;
+            line-height: 1
+        }
+
+        .door.done .n {
+            width: auto;
+            height: auto;
+            border: 0;
+            font-size: 1rem;
+            background: none
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: var(--ov);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20;
+            overflow-y: auto
+        }
+
+        .ov.on {
+            display: flex
+        }
+
+        .modal {
+            max-width: 400px;
+            width: 100%;
+            margin: auto;
+            text-align: center
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.85);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .modal .big {
+            font-size: 4.2rem;
+            line-height: 1
+        }
+
+        .modal .d {
+            color: var(--soft);
+            font-size: .8rem;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .modal h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            margin: 4px 0 8px;
+            font-weight: 600
+        }
+
+        .modal .m {
+            display: inline-block;
+            background: var(--p2);
+            color: var(--p3);
+            padding: 5px 14px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: .9rem
+        }
+
+        .modal p {
+            line-height: 1.6;
+            margin: 14px 0
+        }
+
+        .q {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            line-height: 1.35;
+            margin: 18px 0 4px
+        }
+
+        .au {
+            text-align: right;
+            color: var(--soft);
+            font-size: .9rem;
+            margin: 0 0 16px
+        }
+
+        .plan {
+            background: var(--p2);
+            border: 1px dashed var(--p1);
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: .92rem;
+            text-align: left;
+            margin-bottom: 18px
+        }
+
+        .plan b {
+            color: var(--p3)
+        }
+
+        .modal button {
+            background: var(--p3);
+            color: #fff;
+            border: 0;
+            border-radius: 99px;
+            padding: 10px 26px;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) .modal button {
+                color: #1d1730
+            }
+        }
+
+        .scene {
+            position: relative
+        }
+
+        .letter p {
+            line-height: 1.6;
+            margin: 14px 0
+        }
+
+        .letter {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 30px 26px;
+            box-shadow: 0 18px 40px rgba(60, 35, 110, .3);
+            animation: rise .9s 1.75s cubic-bezier(.2, .8, .2, 1) both
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(70px) scale(.3) rotate(-4deg)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .gift {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 200px;
+            height: 190px;
+            margin: -95px 0 0 -100px;
+            z-index: 3;
+            pointer-events: none;
+            animation: gin .65s cubic-bezier(.2, .9, .3, 1.2) both, gout .5s 1.75s ease-in forwards
+        }
+
+        @keyframes gin {
+            from {
+                transform: translate(var(--dx), var(--dy)) scale(.3);
+                opacity: .2
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        @keyframes gout {
+            to {
+                opacity: 0;
+                transform: scale(1.2)
+            }
+        }
+
+        .gift .box {
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            right: 12px;
+            height: 120px;
+            border-radius: 0 0 14px 14px;
+            background: linear-gradient(160deg, var(--p1), var(--p3))
+        }
+
+        .gift .lid {
+            position: absolute;
+            top: 34px;
+            left: 0;
+            right: 0;
+            height: 46px;
+            border-radius: 10px;
+            background: linear-gradient(160deg, var(--p3), var(--p1));
+            z-index: 2;
+            animation: lift .6s 1.25s ease-in forwards
+        }
+
+        .gift .box::after,
+        .gift .lid::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            width: 30px;
+            margin-left: -15px;
+            top: 0;
+            bottom: 0;
+            background: #fff;
+            opacity: .9;
+            animation: fr .4s 1.1s forwards
+        }
+
+        @keyframes fr {
+            to {
+                opacity: 0;
+                transform: scaleX(.2)
+            }
+        }
+
+        @keyframes lift {
+            to {
+                transform: translate(34px, -120px) rotate(18deg);
+                opacity: 0
+            }
+        }
+
+        .bow {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            z-index: 3;
+            width: 0;
+            height: 0
+        }
+
+        .bow i {
+            position: absolute;
+            top: 0;
+            width: 44px;
+            height: 30px;
+            border: 9px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px var(--p1)
+        }
+
+        .bow i:nth-child(1) {
+            left: -46px;
+            transform: rotate(-22deg);
+            animation: ul .7s .7s ease-in forwards
+        }
+
+        .bow i:nth-child(2) {
+            left: 2px;
+            transform: rotate(22deg);
+            animation: ur .7s .7s ease-in forwards
+        }
+
+        .bow b {
+            position: absolute;
+            top: 6px;
+            left: -9px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 0 1px var(--p1);
+            animation: kn .4s .65s forwards
+        }
+
+        @keyframes ul {
+            to {
+                transform: translate(-80px, 60px) rotate(-140deg);
+                opacity: 0
+            }
+        }
+
+        @keyframes ur {
+            to {
+                transform: translate(80px, 60px) rotate(140deg);
+                opacity: 0
+            }
+        }
+
+        @keyframes kn {
+            to {
+                transform: scale(0);
+                opacity: 0
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .gift {
+                display: none
+            }
+
+            .letter {
+                animation: none
+            }
+        }
+
+        footer {
+            text-align: center;
+            color: var(--soft);
+            font-size: .9rem;
+            padding-bottom: 34px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="lights" id="li"></div>
+    <div class="snow" id="sn"></div>
+    <header>
+        <div class="tree">🎄✨</div>
+        <h1>Adviento para <em>mi gorda</em></h1>
+        <p>Veinticuatro flores, veinticuatro mensajes y veinticuatro vales para ir descontando los días hasta Navidad.
+            Todo con mucho cariño, te quiero gorda.</p>
+        <div class="count" id="cd"></div>
+        <div class="bar"><i id="pb"></i></div>
+        <div class="tools"><span id="cnt"></span><label><input type="checkbox" id="peek"> Ver todos los días</label>
+        </div>
+    </header>
+    <main id="g"></main>
+    <footer>Hecho con amor para ti, de tu gordo 💜🎁</footer>
+    <div class="ov" id="ov">
+        <div class="modal" id="md"></div>
+    </div>
+    <script>
+        const F = [
+            ["🌹", "Rosa roja", "Amor apasionado", "Hoy te lo digo sin rodeos, gorda: qué suerte haberme cruzado contigo.", "Un abrazo largo."],
+            ["🌷", "Tulipán", "Amor perfecto", "Lo perfecto no existe, pero lo que estoy descubriendo contigo se le parece muchísimo.", "Invitarte a una merienda donde tú elijas."],
+            ["🌸", "Peonía", "Compromiso y felicidad", "Que cada día contigo sea una promesa que da gusto empezar a construir.", "Una tarde o noche entera de sofá, manta y peli elegida por ti."],
+            ["🪷", "Loto", "Renacer del amor", "De las cosas más bonitas nacen las mejores historias, como la nuestra.", "Una tarde de compras juntos donde elijas lo que más te guste."],
+            ["🌻", "Girasol", "Lealtad y adoración", "Aunque haya kilómetros de por medio, siempre giro hacia donde estás tú, gorda.", "Una cita a ciegas planeada por mí de principio a fin."],
+            ["🪻", "Lavanda", "Ternura y calma", "Contigo el mundo se ralentiza y hasta los días raros saben mejor.", "Un masaje donde quieras."],
+            ["🌺", "Orquídea", "Belleza duradera", "Lo que se cuida con ganas florece, y yo tengo muchas ganas de cuidarte.", "Una comidita rica, la que quieras."],
+            ["🌼", "Jazmín", "Cariño sensual", "Un abrazo tuyo vale más que mil mensajes. Qué ganas de tenerte cerca.", "Una sesión de solo cosquillitas."],
+            ["💮", "Camelia", "Admiración", "Me encanta cómo eres y todo lo que voy descubriendo de ti cada día.", "Planificar un plan distinto cuando te apetezca, completamente sorpresa y distinto."],
+            ["🌼", "Margarita", "Amor sincero", "Sencillo, claro y de verdad: así es como me nace quererte.", "Una noche de palomitas, chuches y charlando sin parar de lo que te apetezca."],
+            ["🤍", "Gardenia", "Alegría compartida", "Nuestras risas y tonterías por pantalla son mi mejor momento del día, gorda.", "Una escapada improvisada de un día a donde nos apetezca perdernos."],
+            ["💙", "Nomeolvides", "Amor que recuerda", "Estamos empezando a coleccionar momentos, y ya tengo varios favoritos contigo.", "Hacernos una sesión de fotos juntos para tener recuerdos por todas partes."],
+            ["🌸", "Clavel", "Fascinación", "Cada vez que hablamos me sorprendes un poco más y me gustas el doble.", "Una cena casera cocinada por mí (con postre incluido)."],
+            ["💠", "Hortensia", "Gratitud", "Gracias por hacer que la distancia pese menos y las ganas pesen más, gorda.", "Una tarde de bolos, recreativos o algún plan divertido para reírnos a tope."],
+            ["🪻", "Violeta", "Fidelidad", "Cuidarte, incluso desde lejos, es mi forma favorita de estar contigo.", "Un comodín para librarte de hacer algo que te dé pereza cuando estemos juntos."],
+            ["🌷", "Anémona", "Protección y esperanza", "Contigo lo que viene me parece un sitio al que me muero de ganas de ir.", "Un picnic o merienda al aire libre en algún sitio bonito."],
+            ["🏵️", "Ranúnculo", "Encanto", "Tu sonrisa es lo que más me alegra el día cada vez que te veo.", "Un día de paseo o ruta con mirador / atardecer bonito."],
+            ["🌺", "Lisianthus", "Aprecio", "Valoro cada detalle tuyo, cada audio y cada rato que sacas para mí.", "Una tarde de probar algún sitio o dulce nuevo que nunca hayamos probado."],
+            ["🌼", "Fresia", "Confianza", "Qué fácil se siente todo cuando estás tú al otro lado, gorda.", "Una noche de cócteles o copas charlando hasta las tantas."],
+            ["🪻", "Jacinto morado", "Complicidad", "Ni la distancia puede con las ganas que tengo de verte.", "Un vale por 'hoy mando yo' para elegir todo el plan del día."],
+            ["🌸", "Magnolia", "Perseverancia", "Los kilómetros son solo un trámite cuando el destino eres tú.", "El primer reencuentro: todo un fin de semana para recuperar el tiempo perdido."],
+            ["🌺", "Dalia", "Ilusión", "Elegirnos cada día, incluso a distancia, es lo mejor que me ha pasado este año.", "Ir juntos a por nuestro dulce o comida favorita."],
+            ["🪻", "Lila", "Ilusión renovada", "Contigo siento esa ilusión de los comienzos que hacía mucho no sentía.", "Una carta escrita a mano entregada en persona."],
+            ["🤍", "Rosa blanca", "Nuevos comienzos", "Feliz Navidad, mi gorda. Aunque llevamos poco hablando, has conseguido que estos días sean mucho más bonitos. Te quiero.", "Vale para lo que más ilusión te haga."]
+        ];
+        const $ = id => document.getElementById(id), g = $('g'), ov = $('ov'), md = $('md'), peek = $('peek');
+        $('li').innerHTML = '<i></i>'.repeat(18);
+        $('sn').innerHTML = Array.from({ length: 26 }, () => `<span style="left:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 15}s">❄</span>`).join('');
+        const n0 = new Date(), xm = new Date(n0.getFullYear(), 11, 25), dd = Math.ceil((xm - new Date(n0.getFullYear(), n0.getMonth(), n0.getDate())) / 864e5);
+        $('cd').textContent = dd > 1 ? `Faltan ${dd} días para Navidad` : dd === 1 ? '¡Mañana es Navidad!' : dd === 0 ? '¡Feliz Navidad, gorda!' : 'Feliz Navidad';
+        let done = []; try { done = JSON.parse(localStorage.getItem('adv-flores') || '[]') } catch (e) { }
+        const save = () => { try { localStorage.setItem('adv-flores', JSON.stringify(done)) } catch (e) { } };
+        function can(d) { if (peek.checked) return true; const n = new Date(); return n.getFullYear() > 2026 || (n.getFullYear() === 2026 && n.getMonth() === 11 && d <= n.getDate()) }
+        function render() {
+            g.innerHTML = '';
+            F.forEach((f, i) => {
+                const d = i + 1, b = document.createElement('button'), ok = can(d), o = done.includes(d);
+                b.className = 'door' + (ok ? '' : ' locked') + (o ? ' done' : '');
+                b.innerHTML = o ? `<span class="e">${f[0]}</span><span class="n">${d}</span>` : `<span class="n">${d}</span><span class="s">${ok ? 'Abrir 🎁' : 'Aún no'}</span>`;
+                b.onclick = () => { if (!can(d)) return; if (!done.includes(d)) { done.push(d); save() } show(i, b); render() };
+                g.appendChild(b)
+            });
+            $('pb').style.width = (done.length / 24 * 100) + '%';
+            $('cnt').textContent = done.length + ' de 24 abiertos';
+        }
+        function show(i, el) { const f = F[i], r = el.getBoundingClientRect(); md.style.setProperty('--dx', (r.left + r.width / 2 - innerWidth / 2) + 'px'); md.style.setProperty('--dy', (r.top + r.height / 2 - innerHeight / 2) + 'px'); md.innerHTML = `<div class="scene"><div class="gift"><div class="box"></div><div class="lid"></div><div class="bow"><i></i><i></i><b></b></div></div><div class="letter"><div class="big">${f[0]}</div><div class="d">Día ${i + 1} · para mi gorda</div><h2>${f[1]}</h2><span class="m">${f[2]}</span><p>${f[3]}</p><div class="plan"><b>🎟️ Vale por:</b> ${f[4]}</div><button id="x">Cerrar 💜</button></div></div>`; ov.classList.add('on'); $('x').onclick = () => ov.classList.remove('on') }
+        ov.onclick = e => { if (e.target === ov) ov.classList.remove('on') };
+        peek.onchange = render; render();
+    </script>
+</body>
+
+</html>
